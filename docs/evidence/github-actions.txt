@@ -1,0 +1,27 @@
+GitHub Actions — успешный запуск ветки main, 14 декабря 2026 г.
+Commit d2a149f46b4b5dcc3a700e3f753f67960a44976d
+https://github.com/MagEk1511/roomslot/actions/runs/49264333085
+Фрагменты журналов с исходными отметками UTC. Управляющие коды терминала удалены.
+
+quality-gate — success
+https://github.com/MagEk1511/roomslot/actions/runs/49264333085/job/151566041854
+2026-12-14T10:23:25.9651660Z All checks passed!
+2026-12-14T10:23:25.9854290Z 9 files already formatted
+2026-12-14T10:23:29.5038183Z 30 passed in 1.92s
+2026-12-14T10:23:29.6575515Z Wrote XML report to coverage.xml
+2026-12-14T10:23:29.7576455Z roomslot/domain.py        40      0      6      0  100.0%
+2026-12-14T10:23:29.7576879Z roomslot/service.py       27      0      8      0  100.0%
+2026-12-14T10:23:29.7578216Z TOTAL                    166      0     16      0  100.0%
+2026-12-14T10:23:29.8521416Z roomslot/domain.py       40      0      6      0  100.0%
+2026-12-14T10:23:29.8521845Z roomslot/service.py      27      0      8      0  100.0%
+2026-12-14T10:23:29.8522660Z TOTAL                    67      0     14      0  100.0%
+2026-12-14T10:23:31.3712773Z Artifact coverage has been successfully uploaded! Final size is 983 bytes. Artifact ID is 16738249292
+
+docker-smoke — success
+https://github.com/MagEk1511/roomslot/actions/runs/49264333085/job/151566042209
+2026-12-14T10:23:23.0500512Z  Container roomslot-roomslot-1 Healthy
+2026-12-14T10:23:23.0767139Z [{"id":"room-201","name":"Аудитория 201","kind":"room"},{"id":"lab-305","name":"Лаборатория 305","kind":"lab"},{"id":"projector-1","name":"Проектор 1","kind":"equipment"}]
+2026-12-14T10:23:23.0962792Z       <h1>Расписание ресурсов</h1>
+
+Артефакт coverage:
+https://github.com/MagEk1511/roomslot/actions/runs/49264333085/artifacts/16738249292
