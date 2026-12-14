@@ -18,7 +18,11 @@ class UnknownBooking(BookingError):
 
 
 class InvalidPeriod(BookingError):
-    """The interval has no positive duration."""
+    """The interval is missing a timezone or has no positive duration."""
+
+
+class InvalidHolder(BookingError):
+    """The holder's name is empty or too long after trimming."""
 
 
 class BookingConflict(BookingError):
@@ -45,12 +49,19 @@ RESOURCES = (
 RESOURCE_IDS = frozenset(resource.id for resource in RESOURCES)
 
 
+def require_resource(resource_id: str) -> None:
+    if resource_id not in RESOURCE_IDS:
+        raise UnknownResource("Ресурс не найден")
+
+
 @dataclass(frozen=True, slots=True)
 class Period:
     starts_at: datetime
     ends_at: datetime
 
     def __post_init__(self) -> None:
+        if self.starts_at.utcoffset() is None or self.ends_at.utcoffset() is None:
+            raise InvalidPeriod("Укажите часовой пояс начала и конца")
         if self.starts_at >= self.ends_at:
             raise InvalidPeriod("Конец должен быть позже начала")
 

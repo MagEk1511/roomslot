@@ -2,11 +2,10 @@
 
 import os
 from pathlib import Path
-from typing import Annotated
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import AwareDatetime, BaseModel, Field
+from pydantic import AwareDatetime, BaseModel
 
 from roomslot.domain import (
     RESOURCES,
@@ -14,6 +13,7 @@ from roomslot.domain import (
     BookingConflict,
     BookingError,
     BookingStatus,
+    InvalidHolder,
     InvalidPeriod,
     Resource,
     UnknownBooking,
@@ -24,6 +24,7 @@ from roomslot.storage import SQLiteBookingRepository
 
 ERROR_STATUS = {
     BookingConflict: 409,
+    InvalidHolder: 422,
     InvalidPeriod: 422,
     UnknownBooking: 404,
     UnknownResource: 404,
@@ -32,7 +33,7 @@ ERROR_STATUS = {
 
 class BookingRequest(BaseModel):
     resource_id: str
-    holder: Annotated[str, Field(min_length=1, max_length=80)]
+    holder: str
     starts_at: AwareDatetime
     ends_at: AwareDatetime
 
