@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomSlot — университетский планировщик</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true"></span>
+        RoomSlot
+      </a>
+      <span class="brand-context">Университетский планировщик</span>
+      <a class="api-link" href="/docs">Документация API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-intro">
+      <h1>Расписание ресурсов</h1>
+      <p>Бронируйте аудитории, лабораторию и оборудование.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="schedule" aria-labelledby="schedule-title">
+        <div class="section-header">
+          <div>
+            <h2 id="schedule-title">Бронирования</h2>
+            <p id="schedule-count" aria-live="polite"></p>
+          </div>
+          <label class="filter">
+            <span>Ресурс</span>
+            <select id="resource-filter">
+              <option value="">Все ресурсы</option>
+            </select>
+          </label>
+        </div>
+        <div id="schedule-body" aria-busy="true">
+          <ul id="bookings" class="bookings" aria-label="Список бронирований"></ul>
+          <div id="empty" class="empty" hidden>
+            <span class="empty-icon" aria-hidden="true"></span>
+            <h3>Здесь пока нет броней</h3>
+            <p>Выберите ресурс и время, чтобы добавить запись.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-panel" aria-labelledby="booking-title">
+        <h2 id="booking-title">Новая бронь</h2>
+        <p>Укажите ресурс и интервал в UTC.</p>
+        <form id="booking-form">
+          <label>Ресурс
+            <select name="resource_id" required></select>
+          </label>
+          <label>Ваше имя
+            <input name="holder" type="text" autocomplete="name" maxlength="80"
+                   placeholder="Например, Анна Иванова" required>
+          </label>
+          <label>Начало, UTC
+            <input name="starts_at" type="datetime-local" required>
+          </label>
+          <label>Окончание, UTC
+            <input name="ends_at" type="datetime-local" required>
+          </label>
+          <button type="submit" class="primary" disabled>Забронировать</button>
+        </form>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <noscript>Для работы расписания нужен JavaScript. API доступен по ссылке в меню.</noscript>
+</body>
+</html>
