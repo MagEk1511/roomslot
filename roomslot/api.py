@@ -4,7 +4,8 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, BaseModel
 
 from roomslot.domain import (
@@ -29,6 +30,7 @@ ERROR_STATUS = {
     UnknownBooking: 404,
     UnknownResource: 404,
 }
+WEB_ROOT = Path(__file__).with_name("web")
 
 
 class BookingRequest(BaseModel):
@@ -67,6 +69,11 @@ def create_app(database: Path | None = None) -> FastAPI:
     service = BookingService(SQLiteBookingRepository(database))
     app = FastAPI(title="RoomSlot", description="Бронирование ресурсов университета")
     app.add_exception_handler(BookingError, handle_booking_error)
+    app.mount("/assets", StaticFiles(directory=WEB_ROOT), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    def dashboard() -> FileResponse:
+        return FileResponse(WEB_ROOT / "index.html")
 
     @app.get("/resources")
     def list_resources() -> tuple[Resource, ...]:
