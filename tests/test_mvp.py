@@ -10,8 +10,11 @@ def client(tmp_path):
         yield test_client
 
 
-def booking(resource_id="room-201", starts_at="2030-03-20T09:00:00+00:00",
-            ends_at="2030-03-20T10:00:00+00:00"):
+def booking(
+    resource_id="room-201",
+    starts_at="2030-03-20T09:00:00+00:00",
+    ends_at="2030-03-20T10:00:00+00:00",
+):
     return {
         "resource_id": resource_id,
         "holder": "Анна",
