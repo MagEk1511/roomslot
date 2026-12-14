@@ -1,0 +1,354 @@
+RoomSlot — протокол измерений
+Python 3.13.5, Radon 6.0.1, Coverage.py 7.10.7
+Команда: sh scripts/measure.sh 6ba76b1
+
+=== mvp ===
+roomslot/api.py
+    M 53:4 Scheduler.create - B (7)
+    C 27:0 Scheduler - A (3)
+    M 85:4 Scheduler.list_bookings - A (3)
+    F 104:0 create_app - A (2)
+    M 95:4 Scheduler.cancel - A (2)
+    C 20:0 BookingRequest - A (1)
+    M 28:4 Scheduler.__init__ - A (1)
+    M 45:4 Scheduler.connect - A (1)
+    M 50:4 Scheduler.list_resources - A (1)
+
+9 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.3333333333333335)
+roomslot/__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/api.py
+    LOC: 125
+    LLOC: 79
+    SLOC: 103
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 21
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 126
+    LLOC: 80
+    SLOC: 103
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 21
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+....                                                                     [100%]
+4 passed in 0.43s
+Name                   Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------
+roomslot/__init__.py       0      0      0      0 100.0%
+roomslot/api.py           73      3     12      4  91.8%
+--------------------------------------------------------
+TOTAL                     73      3     12      4  91.8%
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+./tests/test_contract.py:55: assert [201, 201] == [201, 409]
+./tests/test_contract.py:67: assert [1, 2] == [2, 1]
+./tests/test_contract.py:71: AssertionError: assert 201 == 422
+./tests/test_contract.py:75: AssertionError: assert 200 == 404
+=========================== short test summary info ============================
+FAILED tests/test_contract.py::test_parallel_requests_cannot_double_book - as...
+FAILED tests/test_contract.py::test_sorts_by_instant_across_timezones - asser...
+FAILED tests/test_contract.py::test_rejects_whitespace_holder - AssertionErro...
+FAILED tests/test_contract.py::test_rejects_unknown_filter - AssertionError: ...
+4 failed, 10 deselected in 0.25s
+
+=== 59f1b0f ===
+roomslot/service.py
+    M 36:4 BookingService.reserve - A (4)
+    C 32:0 BookingService - A (3)
+    C 18:0 BookingWriter - A (2)
+    C 24:0 BookingRepository - A (2)
+    M 51:4 BookingService.cancel - A (2)
+    M 19:4 BookingWriter.active_periods - A (1)
+    M 21:4 BookingWriter.add - A (1)
+    M 25:4 BookingRepository.write - A (1)
+    M 27:4 BookingRepository.list - A (1)
+    M 29:4 BookingRepository.cancel - A (1)
+    M 33:4 BookingService.__init__ - A (1)
+    M 48:4 BookingService.list - A (1)
+roomslot/domain.py
+    C 49:0 Period - A (3)
+    M 53:4 Period.__post_init__ - A (2)
+    M 57:4 Period.overlaps - A (2)
+    C 8:0 BookingError - A (1)
+    C 12:0 UnknownResource - A (1)
+    C 16:0 UnknownBooking - A (1)
+    C 20:0 InvalidPeriod - A (1)
+    C 24:0 BookingConflict - A (1)
+    C 28:0 BookingStatus - A (1)
+    C 34:0 Resource - A (1)
+    C 62:0 Booking - A (1)
+roomslot/api.py
+    F 64:0 create_app - A (2)
+    C 40:0 BookingView - A (2)
+    F 60:0 handle_booking_error - A (1)
+    C 33:0 BookingRequest - A (1)
+    M 49:4 BookingView.from_booking - A (1)
+roomslot/storage.py
+    M 72:4 SQLiteBookingRepository.list - A (3)
+    C 37:0 SQLiteBookingWriter - A (2)
+    M 41:4 SQLiteBookingWriter.active_periods - A (2)
+    C 56:0 SQLiteBookingRepository - A (2)
+    F 23:0 period_from_row - A (1)
+    F 27:0 booking_from_row - A (1)
+    M 38:4 SQLiteBookingWriter.__init__ - A (1)
+    M 48:4 SQLiteBookingWriter.add - A (1)
+    M 57:4 SQLiteBookingRepository.__init__ - A (1)
+    M 62:4 SQLiteBookingRepository.connect - A (1)
+    M 68:4 SQLiteBookingRepository.write - A (1)
+    M 82:4 SQLiteBookingRepository.cancel - A (1)
+
+40 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.475)
+roomslot/service.py
+    LOC: 53
+    LLOC: 34
+    SLOC: 37
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 15
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/domain.py
+    LOC: 67
+    LLOC: 50
+    SLOC: 38
+    Comments: 0
+    Single comments: 6
+    Multi: 0
+    Blank: 23
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/api.py
+    LOC: 90
+    LLOC: 60
+    SLOC: 71
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 18
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/storage.py
+    LOC: 87
+    LLOC: 47
+    SLOC: 69
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 17
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 298
+    LLOC: 192
+    SLOC: 215
+    Comments: 0
+    Single comments: 10
+    Multi: 0
+    Blank: 73
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+....                                                                     [100%]
+4 passed in 0.42s
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+roomslot/__init__.py       0      0      0      0 100.0%
+roomslot/api.py           47      0      0      0 100.0%
+roomslot/domain.py        34      1      2      1  94.4%   55
+roomslot/service.py       23      2      6      2  86.2%   40, 53
+roomslot/storage.py       46      0      2      0 100.0%
+------------------------------------------------------------------
+TOTAL                    150      3     10      3  96.2%
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+./tests/test_contract.py:55: assert [201, 201] == [201, 409]
+./tests/test_contract.py:67: assert [1, 2] == [2, 1]
+./tests/test_contract.py:71: AssertionError: assert 201 == 422
+./tests/test_contract.py:75: AssertionError: assert 200 == 404
+=========================== short test summary info ============================
+FAILED tests/test_contract.py::test_parallel_requests_cannot_double_book - as...
+FAILED tests/test_contract.py::test_sorts_by_instant_across_timezones - asser...
+FAILED tests/test_contract.py::test_rejects_whitespace_holder - AssertionErro...
+FAILED tests/test_contract.py::test_rejects_unknown_filter - AssertionError: ...
+4 failed, 10 deselected in 0.28s
+
+=== 6ba76b1 ===
+roomslot/service.py
+    M 36:4 BookingService.reserve - A (4)
+    C 32:0 BookingService - A (3)
+    C 18:0 BookingWriter - A (2)
+    C 24:0 BookingRepository - A (2)
+    M 50:4 BookingService.list - A (2)
+    M 55:4 BookingService.cancel - A (2)
+    M 19:4 BookingWriter.active_periods - A (1)
+    M 21:4 BookingWriter.add - A (1)
+    M 25:4 BookingRepository.write - A (1)
+    M 27:4 BookingRepository.list - A (1)
+    M 29:4 BookingRepository.cancel - A (1)
+    M 33:4 BookingService.__init__ - A (1)
+roomslot/domain.py
+    C 58:0 Period - A (4)
+    M 62:4 Period.__post_init__ - A (4)
+    F 52:0 require_resource - A (2)
+    M 68:4 Period.overlaps - A (2)
+    C 8:0 BookingError - A (1)
+    C 12:0 UnknownResource - A (1)
+    C 16:0 UnknownBooking - A (1)
+    C 20:0 InvalidPeriod - A (1)
+    C 24:0 InvalidHolder - A (1)
+    C 28:0 BookingConflict - A (1)
+    C 32:0 BookingStatus - A (1)
+    C 38:0 Resource - A (1)
+    C 73:0 Booking - A (1)
+roomslot/api.py
+    F 67:0 create_app - A (2)
+    C 43:0 BookingView - A (2)
+    F 63:0 handle_booking_error - A (1)
+    C 36:0 BookingRequest - A (1)
+    M 52:4 BookingView.from_booking - A (1)
+roomslot/storage.py
+    M 75:4 SQLiteBookingRepository.list - A (3)
+    C 38:0 SQLiteBookingWriter - A (2)
+    M 42:4 SQLiteBookingWriter.active_periods - A (2)
+    C 57:0 SQLiteBookingRepository - A (2)
+    F 24:0 period_from_row - A (1)
+    F 28:0 booking_from_row - A (1)
+    M 39:4 SQLiteBookingWriter.__init__ - A (1)
+    M 49:4 SQLiteBookingWriter.add - A (1)
+    M 58:4 SQLiteBookingRepository.__init__ - A (1)
+    M 63:4 SQLiteBookingRepository.connect - A (1)
+    M 69:4 SQLiteBookingRepository.write - A (1)
+    M 85:4 SQLiteBookingRepository.cancel - A (1)
+
+42 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.5714285714285714)
+roomslot/service.py
+    LOC: 57
+    LLOC: 38
+    SLOC: 41
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 15
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/domain.py
+    LOC: 78
+    LLOC: 57
+    SLOC: 44
+    Comments: 0
+    Single comments: 7
+    Multi: 0
+    Blank: 27
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/api.py
+    LOC: 98
+    LLOC: 65
+    SLOC: 78
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 19
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+roomslot/storage.py
+    LOC: 90
+    LLOC: 49
+    SLOC: 71
+    Comments: 1
+    Single comments: 2
+    Multi: 0
+    Blank: 17
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 1%
+** Total **
+    LOC: 324
+    LLOC: 210
+    SLOC: 234
+    Comments: 1
+    Single comments: 12
+    Multi: 0
+    Blank: 78
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+....                                                                     [100%]
+4 passed in 0.43s
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+roomslot/__init__.py       0      0      0      0 100.0%
+roomslot/api.py           52      1      0      0  98.1%   76
+roomslot/domain.py        40      3      6      3  87.0%   54, 64, 66
+roomslot/service.py       27      2      8      2  88.6%   43, 57
+roomslot/storage.py       47      0      2      0 100.0%
+------------------------------------------------------------------
+TOTAL                    166      6     16      5  94.0%
+....                                                                     [100%]
+4 passed, 10 deselected in 1.38s
