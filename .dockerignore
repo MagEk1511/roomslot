@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!roomslot/
+!roomslot/**
+roomslot/**/__pycache__/
+roomslot/**/*.pyc
