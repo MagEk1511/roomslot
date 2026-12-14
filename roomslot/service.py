@@ -6,12 +6,12 @@ from datetime import datetime
 from typing import Protocol
 
 from roomslot.domain import (
-    RESOURCE_IDS,
     Booking,
     BookingConflict,
+    InvalidHolder,
     Period,
     UnknownBooking,
-    UnknownResource,
+    require_resource,
 )
 
 
@@ -36,9 +36,11 @@ class BookingService:
     def reserve(
         self, resource_id: str, holder: str, starts_at: datetime, ends_at: datetime
     ) -> Booking:
-        if resource_id not in RESOURCE_IDS:
-            raise UnknownResource("Ресурс не найден")
+        require_resource(resource_id)
         period = Period(starts_at, ends_at)
+        holder = holder.strip()
+        if not 1 <= len(holder) <= 80:
+            raise InvalidHolder("Имя должно содержать от 1 до 80 символов")
 
         with self.repository.write() as writer:
             if any(period.overlaps(existing) for existing in writer.active_periods(resource_id)):
@@ -46,6 +48,8 @@ class BookingService:
             return writer.add(resource_id, holder, period)
 
     def list(self, resource_id: str | None) -> list[Booking]:
+        if resource_id is not None:
+            require_resource(resource_id)
         return self.repository.list(resource_id)
 
     def cancel(self, booking_id: int) -> None:

@@ -16,7 +16,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     starts_at TEXT NOT NULL,
     ends_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'active'
-)
+);
+CREATE INDEX IF NOT EXISTS bookings_resource_status ON bookings(resource_id, status);
 """
 
 
@@ -57,7 +58,7 @@ class SQLiteBookingRepository:
     def __init__(self, database: Path) -> None:
         self.database = database
         with closing(self.connect()) as connection:
-            connection.execute(SCHEMA)
+            connection.executescript(SCHEMA)
 
     def connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.database)
@@ -67,6 +68,8 @@ class SQLiteBookingRepository:
     @contextmanager
     def write(self) -> Iterator[SQLiteBookingWriter]:
         with closing(self.connect()) as connection, connection:
+            # Acquire the write lock before reading active bookings.
+            connection.execute("BEGIN IMMEDIATE")
             yield SQLiteBookingWriter(connection)
 
     def list(self, resource_id: str | None) -> list[Booking]:
@@ -76,8 +79,8 @@ class SQLiteBookingRepository:
             query += " WHERE resource_id = ?"
             parameters = (resource_id,)
         with closing(self.connect()) as connection:
-            rows = connection.execute(query + " ORDER BY starts_at, id", parameters)
-            return [booking_from_row(row) for row in rows]
+            bookings = [booking_from_row(row) for row in connection.execute(query, parameters)]
+        return sorted(bookings, key=lambda booking: (booking.period.starts_at, booking.id))
 
     def cancel(self, booking_id: int) -> bool:
         with closing(self.connect()) as connection, connection:
